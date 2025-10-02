@@ -1,0 +1,91 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "HotelServer.Booking";
+
+package hotel.conf;
+
+message CreateConferenceBookingRequest {
+    int32 clientId = 1;
+    string startTime = 2;
+    string endTime = 3;
+    int32 guestsCount = 4;
+    string notes = 5;
+}
+
+message ConferenceBooking {
+    int32 id = 1;
+    int32 clientId = 2;
+    string clientName = 3;
+    string startTime = 4;
+    string endTime = 5;
+    int32 guestsCount = 6;
+    string notes = 7;
+    string status = 8;
+    string createdAt = 9;
+}
+
+message GetConferenceBookingRequest {
+  int32 id = 1;
+}
+
+message UpdateConferenceBookingRequest {
+    int32 id = 1;
+    int32 clientId = 2; // Добавлено
+    string startTime = 3;
+    string endTime = 4;
+    int32 guestsCount = 5;
+    string notes = 6;
+}
+
+message ConferenceBookingsResponse {
+    repeated ConferenceBooking bookings = 1;
+}
+
+message GetConferenceBookingsRequest {
+    string statusFilter = 1; // "Active", "Cancelled", "Completed", "All"
+}
+
+message CancelConferenceBookingRequest {
+    int32 id = 1;
+}
+
+message CompleteConferenceBookingRequest {
+    int32 id = 1;
+}
+
+message DeleteConferenceBookingRequest {
+    int32 id = 1;
+}
+
+message CheckAvailabilityRequest {
+    string startTime = 1;
+    string endTime = 2;
+    int32 excludeBookingId = 3; // для проверки при редактировании
+}
+
+message AvailabilityResponse {
+    bool isAvailable = 1;
+    string message = 2;
+}
+
+message ConferenceBookingResponse {
+    bool success = 1;
+    string message = 2;
+    ConferenceBooking booking = 3;
+}
+
+message OperationResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+service ConferenceRoomService {
+    rpc CreateConferenceBooking (CreateConferenceBookingRequest) returns (ConferenceBookingResponse);
+    rpc GetConferenceBookings (GetConferenceBookingsRequest) returns (ConferenceBookingsResponse);
+    rpc CancelConferenceBooking (CancelConferenceBookingRequest) returns (OperationResponse);
+    rpc CompleteConferenceBooking (CompleteConferenceBookingRequest) returns (OperationResponse);
+    rpc DeleteConferenceBooking (DeleteConferenceBookingRequest) returns (OperationResponse);
+    rpc CheckAvailability (CheckAvailabilityRequest) returns (AvailabilityResponse);
+    rpc GetConferenceBooking (GetConferenceBookingRequest) returns (ConferenceBookingResponse);
+    rpc UpdateConferenceBooking (UpdateConferenceBookingRequest) returns (ConferenceBookingResponse);
+}

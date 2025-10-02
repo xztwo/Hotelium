@@ -1,0 +1,223 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "HotelServer.Accommodation";
+
+package hotel.accommodation;
+
+import "google/protobuf/timestamp.proto";
+import "cmn.proto";
+
+// Сообщения для каталога услуг
+message GetServiceRequest {
+  int32 service_id = 1;
+}
+
+message Service {
+  int32 id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+}
+
+message ServicesResponse {
+  repeated Service services = 1;
+}
+
+message CreateAccommodationRequest {
+  int32 room_id = 1;
+  google.protobuf.Timestamp check_in_date = 2;
+  google.protobuf.Timestamp planned_check_out_date = 3;
+  double base_price = 4;
+  int32 booking_id = 5; // Может быть 0, если без бронирования
+  int32 main_client_id = 6; // ID основного клиента (из ClientService)
+  double room_cost = 7; // Добавляем новое поле
+}
+
+message GetAccommodationRequest {
+  int32 accommodation_id = 1;
+}
+
+message UpdateAccommodationRequest {
+  int32 accommodation_id = 1;
+  int32 room_number = 2;
+  google.protobuf.Timestamp planned_check_out_date = 3;
+  string status = 4;
+}
+
+message DeleteAccommodationRequest {
+  int32 accommodation_id = 1;
+}
+
+message AccommodationResponse {
+  Accommodation accommodation = 1;
+}
+
+message AccommodationsResponse {
+  repeated Accommodation accommodations = 1;
+}
+
+message DeleteResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message Accommodation {
+  int32 id = 1;
+  int32 booking_id = 2;
+  int32 room_number = 3;
+  google.protobuf.Timestamp check_in_date = 4;
+  google.protobuf.Timestamp planned_check_out_date = 5;
+  google.protobuf.Timestamp actual_check_out_date = 6;
+  string status = 7;
+  double base_price = 8;
+  double total_cost = 9;
+  double paid_amount = 10;
+  repeated Client clients = 11;
+  repeated AccommodationServiceRecord services = 12;
+  double room_cost = 13;
+}
+
+// Сообщения для работы с клиентами
+message AddClientRequest {
+  int32 accommodation_id = 1;
+  int32 client_id = 2; // ID из ClientService
+  bool is_main_guest = 3;
+}
+
+message RemoveClientRequest {
+  int32 accommodation_id = 1;
+  int32 client_id = 2;
+}
+
+message GetClientsRequest {
+  int32 accommodation_id = 1;
+}
+
+message ClientResponse {
+  Client client = 1;
+}
+
+message ClientsResponse {
+  repeated Client clients = 1;
+}
+
+message Client {
+  int32 id = 1;
+  int32 accommodation_id = 2;
+  int32 client_id = 3; // ID из ClientService
+  bool is_main_guest = 4;
+  google.protobuf.Timestamp added_at = 5;
+}
+
+// Сообщения для работы с услугами
+message AddServiceRequest {
+  int32 accommodation_id = 1;
+  int32 service_id = 2; // ID из ServiceCatalog
+  int32 quantity = 3;
+}
+
+message RemoveServiceRequest {
+  int32 accommodation_id = 1;
+  int32 service_id = 2;
+}
+
+message GetServicesRequest {
+  int32 accommodation_id = 1;
+}
+
+message ServiceResponse {
+  AccommodationServiceRecord service = 1;
+}
+
+message AccommodationServiceRecord {
+  int32 id = 1;
+  int32 accommodation_id = 2;
+  Service service = 3;
+  int32 quantity = 4;
+  google.protobuf.Timestamp timestamp = 5;
+  double total_price = 6;
+  bool is_paid = 7;                     // Добавлено
+  google.protobuf.Timestamp payment_date = 8;  // Добавлено
+  string payment_method = 9;            // Добавлено
+  string notes = 10;                    // Добавлено (опционально)
+}
+
+// Сообщения для оплаты
+message AddPaymentRequest {
+  int32 accommodation_id = 1;
+  double amount = 2;
+  string payment_method = 3;
+}
+
+message CheckOutRequest {
+  int32 accommodation_id = 1;
+}
+
+message PaymentResponse {
+  bool success = 1;
+  string message = 2;
+  double new_balance = 3;
+}
+
+message CheckOutResponse {
+  bool success = 1;
+  string message = 2;
+  Invoice invoice = 3;
+}
+
+message Invoice {
+  int32 accommodation_id = 1;
+  double total_amount = 2;
+  double paid_amount = 3;
+  double remaining_balance = 4;
+  repeated InvoiceItem items = 5;
+}
+
+message InvoiceItem {
+  string description = 1;
+  int32 quantity = 2;
+  double unit_price = 3;
+  double total_price = 4;
+}
+
+message AddServiceWithPaymentRequest {
+  int32 accommodation_id = 1;
+  int32 service_id = 2;
+  int32 quantity = 3;
+  bool pay_now = 4; // Оплачивается ли сразу
+  string payment_method = 5; // "cash", "card" и т.д.
+}
+
+message PayForServiceRequest {
+  int32 service_record_id = 1;
+  string payment_method = 2;
+}
+
+// Сервис управления проживанием
+service AccommodationService {
+  // Основные CRUD операции
+  rpc CreateAccommodation (CreateAccommodationRequest) returns (AccommodationResponse);
+  rpc GetAccommodation (GetAccommodationRequest) returns (AccommodationResponse);
+  rpc GetAllAccommodations (hotel.cmn.Empty) returns (AccommodationsResponse);
+  rpc UpdateAccommodation (UpdateAccommodationRequest) returns (AccommodationResponse);
+  rpc DeleteAccommodation (DeleteAccommodationRequest) returns (DeleteResponse);
+  
+  // Операции с клиентами
+  rpc AddClient (AddClientRequest) returns (ClientResponse);
+  rpc RemoveClient (RemoveClientRequest) returns (DeleteResponse);
+  rpc GetClients (GetClientsRequest) returns (ClientsResponse);
+  
+  // Операции с услугами
+  rpc AddService (AddServiceRequest) returns (ServiceResponse);
+  rpc AddServiceWithPayment (AddServiceWithPaymentRequest) returns (ServiceResponse);
+  rpc RemoveService (RemoveServiceRequest) returns (DeleteResponse);
+  rpc GetServices (GetServicesRequest) returns (ServicesResponse);
+  rpc PayForService (PayForServiceRequest) returns (PaymentResponse);
+  
+  // Операции оплаты
+  rpc AddPayment (AddPaymentRequest) returns (PaymentResponse);
+  rpc CheckOut (CheckOutRequest) returns (CheckOutResponse);
+
+  rpc GetService (GetServiceRequest) returns (Service);
+  rpc GetAllServices (hotel.cmn.Empty) returns (ServicesResponse);
+}

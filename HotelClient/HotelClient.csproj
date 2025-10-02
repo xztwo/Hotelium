@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\HotelServer.Auth\HotelServer.Auth.csproj" />
+		<ProjectReference Include="..\HotelServer.Accom\HotelServer.Accom.csproj" />
+		<ProjectReference Include="..\HotelServer.Booking\HotelServer.Booking.csproj" />
+		<ProjectReference Include="..\HotelServer.Cleaning\HotelServer.Cleaning.csproj" />
+		<ProjectReference Include="..\HotelServer.Client\HotelServer.Client.csproj" />
+		<ProjectReference Include="..\HotelServer.RoomControl\HotelServer.RoomControl.csproj" />
+		<ProjectReference Include="..\HotelServer.Protos\HotelServer.Protos.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Google.Protobuf" Version="3.30.2" />
+		<PackageReference Include="Grpc.Net.Client" Version="2.70.0" />
+		<PackageReference Include="Grpc.Tools" Version="2.71.0">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.4" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.4" />
+	</ItemGroup>
+
+</Project>

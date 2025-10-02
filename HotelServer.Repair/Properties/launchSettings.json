@@ -1,0 +1,13 @@
+﻿{
+    "profiles": {
+        "HotelServer.Repair": {
+            "commandName": "Project",
+            "dotnetRunMessages": true,
+            "applicationUrl": "http://localhost:5012;https://localhost:5013",
+            "environmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "ASPNETCORE_Kestrel__EndpointDefaults__Protocols": "Http2"
+            }
+        }
+    }
+}

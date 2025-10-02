@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+option csharp_namespace = "HotelServer.Booking";
+
+package hotel.booking;
+
+import "cmn.proto";
+
+
+message BookingRequest {
+  int32 ClientId = 1;
+  string RoomType = 2;
+  string CheckInDate = 3;
+  string CheckOutDate = 4;
+  int32 NumOfGuests = 5;
+  string Status = 6;
+  int32 RoomId = 7;
+  string RoomNumber = 8;
+}
+
+message UpdateBookingRequest {
+  int32 Id = 1;
+  int32 ClientId = 2;
+  string RoomType = 3;
+  string CheckInDate = 4;
+  string CheckOutDate = 5;
+  int32 NumOfGuests = 6;
+  string Status = 7;
+  int32 RoomId = 8;
+}
+
+message GetBookingRequest {
+  int32 Id = 1;
+}
+
+message Booking {
+  int32 Id = 1;
+  int32 ClientId = 2;
+  string ClientName = 3;
+  string RoomType = 4;
+  string CheckInDate = 5;
+  string CheckOutDate = 6;
+  int32 NumOfGuests = 7;
+  string Status = 8;
+  int32 RoomId = 9;
+  string RoomNumber = 10;
+  
+}
+
+message BookingResponse {
+  bool Success = 1;
+  string Message = 2;
+  Booking Booking = 3;
+}
+
+message BookingListResponse {
+  repeated Booking Bookings = 1;
+}
+
+message FreeDatesRequest {
+  int32 RoomId = 1;
+}
+
+message FreeDatesResponse {
+  repeated string FreeDates = 1;
+}
+
+service BookingService {
+  rpc CreateBooking(BookingRequest) returns (BookingResponse);
+  rpc GetBooking(GetBookingRequest) returns (BookingResponse);
+  rpc GetAllBookings(hotel.cmn.Empty) returns (BookingListResponse);
+  rpc UpdateBooking(UpdateBookingRequest) returns (BookingResponse);
+  rpc DeleteBooking(GetBookingRequest) returns (hotel.cmn.Ack);
+  rpc GetFreeDates(FreeDatesRequest) returns (FreeDatesResponse);
+}

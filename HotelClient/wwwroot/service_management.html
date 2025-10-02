@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Управление услугами</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <h1>Добавление услуги к проживанию</h1>
+
+    <div class="form-group">
+        <label for="accommodationId">ID проживания:</label>
+        <input type="number" id="accommodationId" required>
+    </div>
+
+    <div class="form-group">
+        <label for="service">Услуга:</label>
+        <select id="service" required>
+            <option value="">Выберите услугу</option>
+            <!-- Опции будут загружены динамически -->
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="quantity">Количество:</label>
+        <input type="number" id="quantity" min="1" value="1" required>
+    </div>
+
+    <div class="form-group">
+        <label>
+            <input type="checkbox" id="payNow"> Оплатить сейчас
+        </label>
+    </div>
+
+    <div class="form-group" id="paymentMethodGroup" style="display: none;">
+        <label for="paymentMethod">Способ оплаты:</label>
+        <select id="paymentMethod">
+            <option value="cash">Наличные</option>
+            <option value="card">Карта</option>
+            <option value="room_charge">На номер</option>
+        </select>
+    </div>
+
+    <button id="addService">Добавить услугу</button>
+
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('payNow').addEventListener('change', function () {
+            document.getElementById('paymentMethodGroup').style.display =
+                this.checked ? 'block' : 'none';
+        });
+
+        async function loadServices() {
+            try {
+                const response = await fetch('http://localhost:5181/api/services/available');
+                console.log("Raw response:", response); // Добавьте эту строку
+
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                const services = await response.json();
+                console.log("Services data:", services); // И эту
+
+                const select = document.getElementById('service');
+
+                // Очищаем список перед добавлением
+                select.innerHTML = '<option value="">Выберите услугу</option>';
+
+                services.forEach(service => {
+                    const option = document.createElement('option');
+                    option.value = service.id;
+                    option.textContent = `${service.name} (${service.price} руб.)`;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error("Full error:", error); // И эту
+                document.getElementById('result').innerHTML =
+                    `<p style="color: red;">Ошибка: ${error.message}</p>`;
+            }
+        }
+
+        document.getElementById('addService').addEventListener('click', async function () {
+            const accommodationId = parseInt(document.getElementById('accommodationId').value);
+            const serviceId = parseInt(document.getElementById('service').value);
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const payNow = document.getElementById('payNow').checked;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+
+            if (!accommodationId || !serviceId || !quantity) {
+                document.getElementById('result').innerHTML =
+                    `<p style="color: red;">Заполните все обязательные поля</p>`;
+                return;
+            }
+
+            const data = {
+                accommodationId,
+                serviceId,
+                quantity,
+                payNow,
+                paymentMethod
+            };
+
+            try {
+                const response = await fetch('http://localhost:5181/api/services/add-with-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.message || 'Ошибка сервера');
+                }
+
+                const result = await response.json();
+                const paymentStatus = payNow
+                    ? ` (оплачено ${paymentMethod === 'room_charge' ? 'на номер' : paymentMethod})`
+                    : ' (добавлено к счету)';
+
+                document.getElementById('result').innerHTML =
+                    `<p style="color: green;">
+                Услуга успешно добавлена${paymentStatus}! ID: ${result.service?.id}
+            </p>`;
+            } catch (error) {
+                console.error('Full error:', error);
+                document.getElementById('result').innerHTML =
+                    `<p style="color: red;">Ошибка: ${error.message}</p>`;
+            }
+        });
+        // Загружаем услуги при старте
+        loadServices();
+    </script>
+</body>
+</html>

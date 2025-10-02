@@ -1,0 +1,13 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "HotelServer.Cmn";
+
+package hotel.cmn;
+
+
+message Empty {}
+
+message Ack {
+  bool Success = 1;
+  string Message = 2;
+}

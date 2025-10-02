@@ -1,0 +1,63 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<Protobuf_ProtoRoot>Protos</Protobuf_ProtoRoot>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Protobuf Include="Protos\cmn.proto" GrpcServices="Both">
+		<AdditionalImportDirs>Protos</AdditionalImportDirs>
+	  </Protobuf>
+
+		<Protobuf Include="Protos\accom.proto" GrpcServices="Both">
+			<AdditionalImportDirs>Protos</AdditionalImportDirs>
+		</Protobuf>
+		
+	  <Protobuf Include="Protos\auth.proto" GrpcServices="Both">
+        <AdditionalImportDirs>Protos</AdditionalImportDirs>
+      </Protobuf>
+		
+	  <Protobuf Include="Protos\booking.proto" GrpcServices="Both">
+        <AdditionalImportDirs>Protos</AdditionalImportDirs>
+      </Protobuf>
+
+	  <Protobuf Include="Protos\cleaning.proto" GrpcServices="Both">
+		<AdditionalImportDirs>Protos</AdditionalImportDirs>
+	  </Protobuf>
+
+	  <Protobuf Include="Protos\client.proto" GrpcServices="Both">
+		<AdditionalImportDirs>Protos</AdditionalImportDirs>
+	  </Protobuf>
+
+	  <Protobuf Include="Protos\room.proto" GrpcServices="Both">
+		<AdditionalImportDirs>Protos</AdditionalImportDirs>
+      </Protobuf>
+
+	  <Protobuf Include="Protos\repair.proto" GrpcServices="Both">
+		<AdditionalImportDirs>Protos</AdditionalImportDirs>
+	  </Protobuf>
+
+	  <Protobuf Include="Protos\conf.proto" GrpcServices="Both">
+		<AdditionalImportDirs>Protos</AdditionalImportDirs>
+	  </Protobuf>
+	</ItemGroup>
+
+	<ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="Google.Protobuf" Version="3.30.2" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.70.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.71.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.4">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+  </ItemGroup>
+
+</Project>

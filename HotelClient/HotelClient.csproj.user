@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="AddAccomForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AccomForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AddAccomWithoutBookingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AddBookingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AddClient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AddConfBookingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AddEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AddRoomForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AdminMenuForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BookingConf.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BookingConfForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ChooseAccomForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ClientsViewForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AuthForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BookingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CleanerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CustomCalendar.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="EditBookingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="EditClient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="EditConfBookingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="EditEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="EditRoomForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="EmployeeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Payment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="RepairmanForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ResetPasswordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="RoomForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="SelectClientForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ServicesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="SysAdminMenuForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

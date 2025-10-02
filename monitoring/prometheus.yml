@@ -1,0 +1,17 @@
+---
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: otel
+    scrape_interval: 5s
+    static_configs:
+      - targets:
+          # - host.docker.internal:9184
+          - host.docker.internal:5000
+          - host.docker.internal:5002
+          - host.docker.internal:5004
+          - host.docker.internal:5006
+          - host.docker.internal:5008
+          - host.docker.internal:5010
+          - host.docker.internal:5012
+          - host.docker.internal:5181

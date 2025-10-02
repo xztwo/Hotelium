@@ -1,0 +1,28 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "HotelServer.Repair";
+
+package hotel.repair;
+
+import "cmn.proto";
+
+// Заявки на ремонт
+message RepairRequest {
+    int32 id = 1;
+    string room_number = 2;
+    string description = 3;
+    bool completed = 4;
+}
+
+message RepairRequestList {
+    repeated RepairRequest requests = 1;
+}
+
+message RepairRequestId {
+    int32 id = 1;
+}
+
+service RepairService {
+    rpc GetRepairRequests(hotel.cmn.Empty) returns (RepairRequestList);
+    rpc CompleteRequest(RepairRequestId) returns (hotel.cmn.Ack);
+}
